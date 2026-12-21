@@ -32,5 +32,53 @@ Display an appropriate message indicating whether the two accounts have identica
 using namespace std;
 
 class BankAccount{
+    double balance;
 
+    public:
+    BankAccount(double d);
+    void displayBalance();
+    BankAccount operator+(const BankAccount& account) const;
+    bool operator==(const BankAccount& account) const;
 };
+
+BankAccount::BankAccount(double b)
+{
+    balance=b;
+}
+
+void BankAccount::displayBalance()
+{
+    cout<<"Balance: "<<balance<<endl;
+}
+
+BankAccount BankAccount::operator+(const BankAccount& accounts) const
+{
+    return BankAccount(balance+accounts.balance);
+}
+
+bool BankAccount::operator==(const BankAccount& accounts) const
+{
+    return balance==accounts.balance;
+}
+
+int main()
+{
+    double balance1,balance2;
+    cout<<"Enter balance 1: ";
+    cin>>balance1;
+    cout<<"Enter balance 2: ";
+    cin>>balance2;
+    BankAccount account1(balance1);
+    BankAccount account2(balance2);
+    BankAccount account3=account1+account2;
+    cout<<"Combined Account Balance: "<<endl;
+    account3.displayBalance();
+    if(account1==account2)
+    {
+        cout<<"Both accounts have same balance"<<endl;
+    }
+    else{
+        cout<<"Both accounts have different balance"<<endl;
+    }
+    return 0;
+}
